@@ -36,6 +36,12 @@ input:disabled,select:disabled{opacity:.75;cursor:default}
 .task{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task .m{flex:1;min-width:0}.task small{display:block}.task.done .m b{text-decoration:line-through;color:var(--mut);font-weight:350}
 details>summary{cursor:pointer;font-weight:600;padding:4px 0}details[open]>summary{margin-bottom:12px}
 .mx th{vertical-align:bottom;min-width:88px;line-height:1.4}.mx td:first-child,.mx th:first-child{position:sticky;inset-inline-start:0;background:var(--card);min-width:160px;z-index:1}.mx select{min-width:150px}
+/* the header row stays in view while the students scroll under it */
+.mx{max-height:calc(100vh - 110px);overflow:auto;padding-top:0}.mx table{border-collapse:separate;border-spacing:0}.mx thead th{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:2px solid var(--ac);padding-top:12px}.mx thead th:first-child{z-index:3}
+#rg thead span,#rg thead small{display:block}#rg thead th{color:var(--ink)}#rg td .tag{margin-top:4px}.oc{margin:3px 0}#rg td:first-child .b{margin:2px 6px}
+#dlg{width:min(720px,calc(100vw - 24px));max-height:calc(100vh - 40px);overflow:auto;border:0;border-radius:16px;padding:0 24px 24px;background:var(--card);color:var(--ink)}#dlg::backdrop{background:#0009}#dlg h3{margin:22px 0 6px}
+.dh{position:sticky;top:0;background:var(--card);display:flex;justify-content:space-between;align-items:start;gap:12px;padding:18px 0 10px;margin-bottom:8px;border-bottom:1px solid var(--line);z-index:2}.dh p{margin:0;color:var(--mut)}
+.rq{display:grid;grid-template-columns:1fr 230px;gap:8px 14px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line)}.rq.on{background:var(--acs)}.rk{grid-column:1/-1}
 .reg h3{margin:22px 0 8px;font-size:20px;color:var(--ac)}.reg h4{margin:16px 0 6px;font-size:16px}.reg li{margin:6px 0}.reg code{background:var(--acs);padding:1px 6px;border-radius:5px;font-family:inherit}.reg table{margin:8px 0 14px}mark{background:var(--sun);color:#17302a}
 #msg{position:fixed;inset-block-end:22px;inset-inline-end:22px;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:10px;max-width:calc(100vw - 44px);z-index:60}#msg:empty{display:none}
 /* the term ribbon */
@@ -59,7 +65,7 @@ details>summary{cursor:pointer;font-weight:600;padding:4px 0}details[open]>summa
 #app{display:block}#side{position:fixed;inset-block:0;inset-inline-start:0;width:280px;height:auto;visibility:hidden;transform:translateX(100%);transition:transform .2s,visibility .2s}.open #side{visibility:visible;transform:none}.open #veil{display:block;position:fixed;inset:0;background:#0008;z-index:25}
 #top{padding:12px 16px}#v{padding:20px 16px 110px}#sync{text-align:end;max-width:46vw}#top div span{display:block;font-size:14px}
 #tabs{display:flex;position:fixed;inset-inline:0;bottom:0;background:var(--card);border-top:1px solid var(--line);z-index:20;padding-bottom:env(safe-area-inset-bottom)}#tabs button{flex:1;min-width:0;background:none;border:0;border-top:3px solid transparent;color:var(--mut);font:inherit;font-size:12px;line-height:1.3;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}#tabs [aria-current=page]{color:var(--ac);border-color:var(--sun);font-weight:600}
-#msg{inset-block-end:86px;inset-inline:16px}.rh h2{font-size:25px}.card{padding:16px 14px}.dr{grid-template-columns:1fr;gap:10px;padding:16px 14px}.mx td:first-child,.mx th:first-child{min-width:118px;max-width:140px}
+#msg{inset-block-end:86px;inset-inline:16px}.rh h2{font-size:25px}.card{padding:16px 14px}.dr{grid-template-columns:1fr;gap:10px;padding:16px 14px}.mx td:first-child,.mx th:first-child{min-width:118px;max-width:140px}.mx{max-height:calc(100vh - 190px)}.rq{grid-template-columns:1fr 170px}#dlg{padding:0 14px 18px}
 .task{flex-wrap:wrap}.task .m{flex-basis:70%}
 #login{grid-template-columns:1fr;grid-template-rows:200px 1fr}.sun svg{width:320px;margin-bottom:-22px}#login form{align-self:start}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
