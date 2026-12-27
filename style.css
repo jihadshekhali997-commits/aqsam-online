@@ -69,3 +69,10 @@ details>summary{cursor:pointer;font-weight:600;padding:4px 0}details[open]>summa
 .task{flex-wrap:wrap}.task .m{flex-basis:70%}
 #login{grid-template-columns:1fr;grid-template-rows:200px 1fr}.sun svg{width:320px;margin-bottom:-22px}#login form{align-self:start}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* student page */
+.stub{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:10px;background:var(--sun);color:#17302a;font-weight:600;text-decoration:none;font-size:18px}
+.qrc{display:flex;gap:24px;align-items:center;flex-wrap:wrap}.qrc svg{width:190px;height:190px;border-radius:8px;display:block}.u{word-break:break-all;text-align:right}
+.stu form>label.f{flex:none}.stu header{background:var(--forest);color:#fff;display:flex;align-items:center;gap:12px;padding:12px max(16px,calc(50vw - 320px))}.stu header img{width:38px;height:38px}.stu main{max-width:672px;margin:auto;padding:28px 16px 60px}.stu h1{font-size:30px;margin:0 0 6px}.stu form{display:flex;flex-direction:column;gap:14px}.stu form .note{margin:0}.stu .h{font-size:14px;color:var(--mut)}.stu form .b{min-height:50px}
+.sum{font-size:18px}.cs{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}.cs li{display:flex;justify-content:space-between;gap:10px 18px;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}.cs li:last-child{border:0}.cs li>div{flex:1 1 200px}.cs small{display:block;text-align:right}.cs li.ex{border-inline-start:6px solid var(--sun)}.tag.exam{background:var(--sun);color:#17302a;font-weight:600}
+.stu dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:20px 0}.stu dt{color:var(--mut)}.stu dd{margin:0;font-weight:600}.ann{white-space:pre-line}

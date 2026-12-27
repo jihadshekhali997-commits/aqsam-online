@@ -14,7 +14,7 @@ const CERT={phd:["دكتوراه / أستاذ","Doktora",8,10],ma:["ماجستي
 const ROLE={"":["بلا مهمة إدارية"],dep:["رئيس قسم أو مسؤول شؤون",8,12],fac:["رئاسة كلية أو معهد",4,8],uni:["رئاسة الجامعة أو نائبها",4,4]};
 const DT=[["توزيع المواد على المدرسين","st",-7,"as"],["برنامج الدوام","st",-7],["جمع نسخة المنهاج من كل مدرس","st",14,"syl"],["تثبيت تسجيل الطلاب على المواد","st",14],["تسليم فورم ساعات المدرسين (FORMA)","st",14],["طباعة دفاتر التقييم وتسليمها للمدرسين","st",18,"out"],["تحديد موعد الامتحان العملي مع المدرسين","ex",-35,"prac"],["برنامج الامتحان العملي","prac",-10],["جمع أسئلة العملي مع سلّم التصحيح","prac",-7,"qP,kP"],["برنامج الامتحان النظري","ex",-21],["جمع أسئلة النظري مع سلّم التصحيح","ex",-14,"qT,kT"],["إعلان نتائج الامتحانات","res",0],["استلام دفاتر التقييم المعبأة وأرشفتها","res",0,"back"],["انتهاء مهلة الاعتراض على النتائج (3 أيام)","res",3]];
 const POL={1:"Yekem",2:"Duyem",3:"Sêyem",4:"Çarem",5:"Pêncem",6:"Şeşem"};
-const fresh=()=>({v:2,set:{dept:"",head:"",headKu:"",bes:"",fak:"",facAr:"",pol:{...POL},qon:{1:"Yekem",2:"Duyem"}},year:"",cal:[],term:"",teachers:[],courses:[],students:[],tasks:DT.map((t,i)=>({id:"k"+(i+1),title:t[0],an:t[1],off:t[2],ck:t[3]||""})),terms:{},letters:[],ltpl:[],proj:{},backup:""});
+const fresh=()=>({v:2,set:{dept:"",head:"",headKu:"",bes:"",fak:"",facAr:"",pol:{...POL},qon:{1:"Yekem",2:"Duyem"}},year:"",cal:[],term:"",teachers:[],courses:[],students:[],tasks:DT.map((t,i)=>({id:"k"+(i+1),title:t[0],an:t[1],off:t[2],ck:t[3]||""})),terms:{},letters:[],ltpl:[],proj:{},pub:{m:{},note:"",until:""},backup:""});
 let D=fresh(),view="home",ed=null,flt={y:"",sy:"1",m:false,rk:"syl",xr:0,kind:"free",lang:"ku",rl:"ku"},imp=null;
 function migrate(o){const n=fresh();n.teachers=(o.teachers||[]).map(t=>({id:t.id,name:t.name,phone:t.phone||""}));n.students=(o.students||[]).map(s=>({id:s.id,no:s.no,name:s.name,year:s.year}));for(const k of["head"])if(o.set?.[k])n.set[k]=o.set[k];
  for(const c of o.courses||[])if(!n.courses.some(x=>x.ar==c.name||x.ku==c.name)){const h=c.type;n.courses.push({id:c.id,code:c.code||"",sem:(+c.year||1)*2-1,ar:c.name,ku:c.name,cls:"",hT:h=="P"?0:+c.hT||2,hP:h=="T"?0:+c.hP||2,cT:h=="P"?0:2,cP:h=="T"?0:1,pre:"",proj:false})}return n}
@@ -52,7 +52,7 @@ const opts=(v,o)=>o.map(([a,b])=>`<option value="${esc(a)}" ${String(a)==String(
 const sel=(k,l,v,o)=>`<label class="f">${l}<select name="${k}">${opts(v,o)}</select></label>`;
 const tops=()=>[["","اختر المدرس"],...D.teachers.map(t=>[t.id,t.name])];
 const fbtn=(id,del=true)=>`<div class="row" style="margin-top:14px"><button class="b p">حفظ</button><button type="button" class="b" data-ed="">إلغاء</button>${id!="new"&&del?`<button type="button" class="b d" data-del="${id}">حذف</button>`:""}</div>`;
-const NAV=[["home","المهام"],["dist","توزيع المواد"],["students","تسجيل الطلاب"],["track","متابعة التسليم"],["books","دفاتر التقييم"],["letters","الكتب والتقارير"],["regs","النظام"],["set","الإعدادات"]];
+const NAV=[["home","المهام"],["dist","توزيع المواد"],["students","تسجيل الطلاب"],["pub","صفحة الطلاب"],["track","متابعة التسليم"],["books","دفاتر التقييم"],["letters","الكتب والتقارير"],["regs","النظام"],["set","الإعدادات"]];
 const gin=(c,k,l)=>`<input type="number" min="1" max="20" style="width:70px" data-as="${c.id}|${k}" value="${+as(c)[k]||1}" aria-label="فئات ${l}: ${esc(c.ar)}">`;
 const pick=(c,k)=>`<select data-as="${c.id}|${k}" aria-label="مدرس ${k=="tT"?"النظري":"العملي"}: ${esc(c.ar)}">${opts(as(c)[k],tops())}</select>`;
 
